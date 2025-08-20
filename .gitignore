@@ -1,0 +1,14 @@
+# logs
+logs/
+*.log
+
+# environment
+venv/
+*.env
+
+# pycache
+pycache/
+*.pyc
+
+# tests
+tests/
