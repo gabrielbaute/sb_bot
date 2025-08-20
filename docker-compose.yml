@@ -1,5 +1,5 @@
 services:
-  abs-control-bot:
+  samanbooks-bot:
     build:
       context: .
       dockerfile: Dockerfile
