@@ -1,11 +1,11 @@
 services:
-  samanbooks-bot:
+  absbot:
     build:
       context: .
       dockerfile: Dockerfile
       args:
         - PYTHON_VERSION=3.12.0
-    container_name: samanbooks-bot
+    container_name: absbot
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -16,14 +16,14 @@ services:
     volumes:
       - ./logs:/app/logs:rw
     networks:
-      - samanbooks-network
+      - absbot-network
 
 volumes:
   logs:
     driver: local
 
 networks:
-  samanbooks-network:
-    name: samanbooks-network
+  absbot-network:
+    name: absbot-network
     attachable: true
     driver: bridge
