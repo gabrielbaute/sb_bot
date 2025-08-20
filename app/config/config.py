@@ -14,7 +14,7 @@ class Config:
     ABS_PASSWORD: str = os.getenv('ABS_PASSWORD')
     API_KEY: str = os.getenv('API_KEY')
     
-
+    VERSION: str = '0.1.0'
     """Logging configuration."""
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
@@ -35,12 +35,12 @@ class Config:
     @classmethod
     def get_username(cls) -> str:
         """Get the audiobookshelf username."""
-        return cls.USERNAME
+        return cls.ABS_USERNAME
     
     @classmethod
     def get_password(cls) -> str:
         """Get the audiobookshelf password."""
-        return cls.PASSWORD
+        return cls.ABS_PASSWORD
 
     @classmethod
     def get_abs_api_key(cls) -> str:
