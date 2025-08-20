@@ -84,8 +84,6 @@ class SocketListener:
         except Exception as e:
             self.safe_notify(f"❌ Error de conexión al socket: {e}")
 
-        self.loop.run_forever()
-
     def start(self):
         self.thread = Thread(target=self._run, daemon=True)
         self.thread.start()
