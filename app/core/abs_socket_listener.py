@@ -19,6 +19,9 @@ class SocketListener:
             asyncio.run_coroutine_threadsafe(self.notify_callback(text), self.loop)
 
     def _register_events(self):
+        """Eventos del socket."""
+
+        # Conexión
         @self.sio.event
         def connect():
             logger.info("✅ Conectado al socket")
@@ -28,11 +31,23 @@ class SocketListener:
         def disconnect():
             logger.warning("⚠️ Desconectado del socket")
 
+        @self.sio.event
+        def connect_error(data):
+            logger.warning(f"❌ Error de conexión al socket: {data}")
+            self.safe_notify("❌ Error de conexión al socket")
+
+        @self.sio.event
+        def reconnect_failed():
+            logger.error("🔌 Reintento de conexión fallido")
+            self.safe_notify("🔌 Reintento de conexión fallido")
+        
+        # Eventos de autenticación
         @self.sio.on("init")
         def on_init(data):
             logger.info("🔐 Autenticación exitosa")
             self.safe_notify("🔐 Socket autenticado correctamente")
 
+        # Eventos de usuario
         @self.sio.on("user_added")
         def on_user_added(data):
             logger.debug(f"👤 Nuevo usuario creado: {data}")
@@ -63,6 +78,7 @@ class SocketListener:
             msg = f"🔄 El usario {data.get('username')} ha sido actualizado."
             self.safe_notify(msg)
 
+        # Eventos de backup
         @self.sio.on("backup_applied")
         def on_backup_applied(data):
             logger.debug(f"💾 Backup aplicado: {data}")
