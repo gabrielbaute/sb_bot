@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
       args:
         - PYTHON_VERSION=3.12.0
-    container_name: abs-control-bot
+    container_name: samanbooks-bot
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -16,14 +16,14 @@ services:
     volumes:
       - ./logs:/app/logs:rw
     networks:
-      - telegram-bots
+      - samanbooks-network
 
 volumes:
   logs:
     driver: local
 
 networks:
-  telegram-bots:
-    name: telegram-bots
+  samanbooks-network:
+    name: samanbooks-network
     attachable: true
     driver: bridge
