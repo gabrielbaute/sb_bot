@@ -4,7 +4,7 @@ from telegram.ext import Application
 from app.config import Config
 from app.bot_logger import get_logger
 from app.bot.command_register import register_commands
-from app.bot.utils import AdminNotifier
+from app.bot.utils import AdminNotifier, get_banner
 from app.core import SocketListener
 
 logger = get_logger("[ABSBot]")
@@ -16,7 +16,8 @@ async def post_init(application: Application):
     logger.info("🔗 Cerrando webhook del bot de Telegram...")
     await application.bot.delete_webhook(drop_pending_updates=True)
 
-def main():    
+def main():
+    logger.info(get_banner("ABSBot"))    
     logger.info("🔗 Iniciando el bot de Telegram...")
 
     # Verifica que el token esté 
